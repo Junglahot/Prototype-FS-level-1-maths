@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Functional Skills Maths Level 1 · Edexcel-Style Diagnostic Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            board: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f2557'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --font-scale: 1;
+      --tint-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Full-screen reading tint overlay (non-blocking) */
+    #reading-tint-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background-color: var(--tint-color);
+      mix-blend-mode: multiply;
+      transition: background-color 0.2s ease;
+    }
+    .dark #reading-tint-overlay {
+      mix-blend-mode: screen;
+      opacity: 0.22;
+    }
+
+    /* Clean subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* Print styling for Diagnostic Report */
+    @media print {
+      #reading-tint-overlay,
+      header,
+      #accessibility-bar,
+      #question-nav-bar,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Non-blocking Reading Tint Overlay -->
+  <div id="reading-tint-overlay" aria-hidden="true"></div>
+
+  <!-- Top Exam Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Branding & Section Badge -->
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[11px] font-extrabold tracking-wider uppercase text-board-700 dark:text-blue-400">
+            Functional Skills Mathematics
+          </span>
+          <span id="section-badge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 border border-amber-200 dark:border-amber-800">
+            Section A: Non-Calculator
+          </span>
+          <span id="retry-mode-badge" class="hidden inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 border border-rose-200 dark:border-rose-800">
+            Priority Topics Retry Mode
+          </span>
+        </div>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+          Level 1 · Edexcel-Style Diagnostic Assessment
+        </h1>
+      </div>
+
+      <!-- Right: Timer, Learner Badge & Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Timer Box -->
+        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5">
+          <div class="text-right leading-tight">
+            <div id="timer-label" class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Time remaining
+            </div>
+            <div id="timer-display" class="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
+              20:00
+            </div>
+          </div>
+          <button
+            id="extra-time-btn"
+            type="button"
+            onclick="toggleExtraTime()"
+            title="Toggle 25% Extra Time (+5:00)"
+            class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition-colors bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-600 whitespace-nowrap"
+          >
+            +25% Extra Time
+          </button>
+        </div>
+
+        <span class="hidden sm:inline-flex items-center text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+          Learner Demo
+        </span>
+
+        <button
+          type="button"
+          onclick="confirmNewTest()"
+          class="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        >
+          Start New Test
+        </button>
+
+        <button
+          id="finish-btn"
+          type="button"
+          onclick="confirmFinishTest()"
+          class="text-xs font-bold px-3.5 py-2 rounded-lg bg-board-600 hover:bg-board-700 text-white shadow-sm transition-colors"
+        >
+          Finish Test
+        </button>
+      </div>
+    </div>
+
+    <!-- Accessibility Toolbar -->
+    <div id="accessibility-bar" class="bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <!-- Left: Reading Tints -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-semibold text-slate-600 dark:text-slate-400 mr-1">Reading tint</span>
+          <button type="button" data-tint="none" onclick="setTint('none')" class="tint-btn px-2 py-1 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">None</button>
+          <button type="button" data-tint="blue" onclick="setTint('blue')" title="Blue tint" aria-label="Blue reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-sky-100"></button>
+          <button type="button" data-tint="yellow" onclick="setTint('yellow')" title="Yellow tint" aria-label="Yellow reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-amber-100"></button>
+          <button type="button" data-tint="green" onclick="setTint('green')" title="Green tint" aria-label="Green reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-emerald-100"></button>
+          <button type="button" data-tint="pink" onclick="setTint('pink')" title="Pink tint" aria-label="Pink reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-pink-100"></button>
+          <button type="button" data-tint="peach" onclick="setTint('peach')" title="Peach tint" aria-label="Peach reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-orange-100"></button>
+          <button type="button" data-tint="lilac" onclick="setTint('lilac')" title="Lilac tint" aria-label="Lilac reading tint" class="tint-btn w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-violet-100"></button>
+        </div>
+
+        <!-- Right: Tools & Display -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="openModal('formula-modal')" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200 transition-colors">
+            Formula sheet
+          </button>
+
+          <button
+            id="calculator-btn"
+            type="button"
+            onclick="openCalculatorIfAllowed()"
+            class="px-2.5 py-1 rounded-md border font-medium transition-colors"
+          >
+            Calculator
+          </button>
+
+          <button type="button" onclick="toggleDarkMode()" id="dark-mode-btn" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200 transition-colors">
+            Dark mode
+          </button>
+
+          <div class="inline-flex items-center rounded-md border border-slate-300 dark:border-slate-600 overflow-hidden bg-white dark:bg-slate-800">
+            <button type="button" onclick="adjustFontSize(-0.1)" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold" aria-label="Decrease text size">A-</button>
+            <span id="font-scale-label" class="px-2 py-1 border-x border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium tabular-nums">100%</span>
+            <button type="button" onclick="adjustFontSize(0.1)" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold" aria-label="Increase text size">A+</button>
+          </div>
+
+          <button type="button" onclick="resetDisplay()" class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-slate-700 dark:text-slate-200 transition-colors">
+            Reset display
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Navigation Strip -->
+    <nav id="question-nav-bar" aria-label="Question navigation" class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto" id="q-nav-container">
+        <!-- Populated dynamically -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Active Question View -->
+    <section id="question-view" class="space-y-4">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Review View -->
+    <section id="review-view" class="hidden space-y-5">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Diagnostic Report View -->
+    <section id="report-view" class="hidden space-y-6">
+      <!-- Rendered dynamically -->
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="no-print border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 py-3 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Pearson Edexcel Functional Skills Mathematics Level 1 · Diagnostic Prototype</span>
+      <span>Progress auto-saved locally in your browser</span>
+    </div>
+  </footer>
+
+  <!-- Formula / Reference Sheet Modal -->
+  <div id="formula-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="formula-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+        <h2 id="formula-title" class="text-sm font-bold text-slate-900 dark:text-white">Level 1 Reference &amp; Formula Sheet</h2>
+        <button type="button" onclick="closeModal('formula-modal')" class="text-slate-500 hover:text-slate-800 dark:hover:text-white text-lg font-bold px-2">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-board-700 dark:text-blue-400 text-xs uppercase mb-1">Perimeter of a Rectangle</div>
+            <div class="font-medium">length + width + length + width<br/>or 2 × (length + width)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-board-700 dark:text-blue-400 text-xs uppercase mb-1">Area of a Rectangle</div>
+            <div class="font-medium">length × width</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-board-700 dark:text-blue-400 text-xs uppercase mb-1">Volume of a Cuboid</div>
+            <div class="font-medium">length × width × height</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold text-board-700 dark:text-blue-400 text-xs uppercase mb-1">Mean &amp; Range</div>
+            <div class="font-medium"><strong>Mean</strong> = total ÷ how many values<br/><strong>Range</strong> = highest − lowest</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900">
+          <div class="font-bold text-board-800 dark:text-blue-300 text-xs uppercase mb-1.5">Common Metric Conversions</div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-sm">
+            <span><strong>1 km</strong> = 1000 m</span>
+            <span><strong>1 kg</strong> = 1000 g</span>
+            <span><strong>1 m</strong> = 100 cm</span>
+            <span><strong>1 litre</strong> = 1000 ml</span>
+            <span><strong>1 cm</strong> = 10 mm</span>
+            <span><strong>1 hour</strong> = 60 minutes</span>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 text-right">
+        <button type="button" onclick="closeModal('formula-modal')" class="px-4 py-1.5 rounded-lg bg-board-600 hover:bg-board-700 text-white text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- On-Screen Calculator Modal -->
+  <div id="calculator-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="calc-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+        <h2 id="calc-title" class="text-sm font-bold text-slate-900 dark:text-white">On-Screen Calculator (Section B)</h2>
+        <button type="button" onclick="closeModal('calculator-modal')" class="text-slate-500 hover:text-slate-800 dark:hover:text-white text-lg font-bold px-2">&times;</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <input id="calc-display" type="text" readonly value="0" class="w-full text-right text-2xl font-bold tabular-nums px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white" />
+        <div class="grid grid-cols-4 gap-2 text-sm font-semibold">
+          <button type="button" onclick="calcClear()" class="col-span-2 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">C</button>
+          <button type="button" onclick="calcBackspace()" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600">⌫</button>
+          <button type="button" onclick="calcInput('/')" class="py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-board-800 dark:bg-blue-900/60 dark:text-blue-200">÷</button>
+
+          <button type="button" onclick="calcInput('7')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">7</button>
+          <button type="button" onclick="calcInput('8')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">8</button>
+          <button type="button" onclick="calcInput('9')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">9</button>
+          <button type="button" onclick="calcInput('*')" class="py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-board-800 dark:bg-blue-900/60 dark:text-blue-200">×</button>
+
+          <button type="button" onclick="calcInput('4')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">4</button>
+          <button type="button" onclick="calcInput('5')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">5</button>
+          <button type="button" onclick="calcInput('6')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">6</button>
+          <button type="button" onclick="calcInput('-')" class="py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-board-800 dark:bg-blue-900/60 dark:text-blue-200">−</button>
+
+          <button type="button" onclick="calcInput('1')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">1</button>
+          <button type="button" onclick="calcInput('2')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">2</button>
+          <button type="button" onclick="calcInput('3')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">3</button>
+          <button type="button" onclick="calcInput('+')" class="py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-board-800 dark:bg-blue-900/60 dark:text-blue-200">+</button>
+
+          <button type="button" onclick="calcInput('0')" class="col-span-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">0</button>
+          <button type="button" onclick="calcInput('.')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">.</button>
+          <button type="button" onclick="calcEquals()" class="py-2.5 rounded-xl bg-board-600 hover:bg-board-700 text-white">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Message / Confirmation Modal (No alert/confirm used) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('confirm-modal')" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-lg bg-board-600 hover:bg-board-700 text-white text-xs font-bold">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg transition-opacity"></div>
+
+  <script>
+    /* =====================================================================
+       DATA: 8 Original Pearson Edexcel FS Level 1 Diagnostic Questions (27 marks)
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        id: 'Q1',
+        number: 1,
+        section: 'A',
+        calculatorAllowed: false,
+        strand: 'Using Numbers & the Number System',
+        topic: 'Order & Negatives',
+        context: '',
+        totalMarks: 3,
+        parts: [
+          {
+            id: 'Q1a',
+            label: 'a)',
+            prompt: 'Write the smallest number from: <span class="font-semibold whitespace-nowrap">−4, &nbsp;0.3, &nbsp;−2.5, &nbsp;−0.8</span>',
+            type: 'number',
+            prefix: '',
+            suffix: '',
+            marks: 1,
+            accepted: ['-4'],
+            displayAnswer: '-4',
+            tip: 'With negative numbers, the further a number is below zero, the smaller it is. −4 is further below zero than −2.5 or −0.8.'
+          },
+          {
+            id: 'Q1b',
+            label: 'b)',
+            prompt: 'Work out <span class="font-semibold">6 + 4 × (12 − 7)</span>',
+            type: 'number',
+            prefix: '',
+            suffix: '',
+            marks: 1,
+            accepted: ['26'],
+            displayAnswer: '26',
+            tip: 'Use BIDMAS (order of operations): brackets first (12 − 7 = 5), then multiply (4 × 5 = 20), then add (6 + 20 = 26). A common slip is adding 6 + 4 before multiplying.'
+          },
+          {
+            id: 'Q1c',
+            label: 'c)',
+            prompt: 'Round <span class="font-semibold">4,872</span> to the nearest hundred.',
+            type: 'number',
+            prefix: '',
+            suffix: '',
+            marks: 1,
+            accepted: ['4900'],
+            displayAnswer: '4900 (or 4,900)',
+            tip: 'Look at the tens digit (7). Since 7 is 5 or more, round the hundreds digit up from 8 to 9, giving 4,900.'
+          }
+        ]
+      },
+      {
+        id: 'Q2',
+        number: 2,
+        section: 'A',
+        calculatorAllowed: false,
+        strand: 'Using Numbers & the Number System',
+        topic: 'Fractions & Percentages',
+        context: '',
+        totalMarks: 3,
+        parts: [
+          {
+            id: 'Q2a',
+            label: 'a)',
+            prompt: 'Find <span class="font-semibold">15%</span> of <span class="font-semibold">£80</span>.',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['12', '12.00', '12.0'],
+            displayAnswer: '£12 (accept 12.00)',
+            tip: 'Without a calculator, split 15% into 10% + 5%: 10% of £80 is £8, and 5% is half of that (£4). £8 + £4 = £12.'
+          },
+          {
+            id: 'Q2b',
+            label: 'b)',
+            prompt: 'Work out <span class="font-semibold">3/4</span> of <span class="font-semibold">60</span>.',
+            type: 'number',
+            prefix: '',
+            suffix: '',
+            marks: 1,
+            accepted: ['45'],
+            displayAnswer: '45',
+            tip: 'Divide by the bottom number first (60 ÷ 4 = 15), then multiply by the top number (15 × 3 = 45).'
+          },
+          {
+            id: 'Q2c',
+            label: 'c)',
+            prompt: 'A train ticket costs <strong>£18.50</strong>. Sam pays with a <strong>£20</strong> note. How much change should Sam receive? Give your answer in pounds to the nearest penny.',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['1.50', '1.5'],
+            displayAnswer: '£1.50 (accept 1.5)',
+            tip: 'Subtract £18.50 from £20.00 carefully: £18.50 + £0.50 = £19.00, plus £1.00 = £20.00, so change is £1.50. Always keep two decimal places for money.'
+          }
+        ]
+      },
+      {
+        id: 'Q3',
+        number: 3,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Using Common Measures, Shape & Space',
+        topic: 'Money & Context',
+        context: 'A community centre is buying chairs. A <strong>pack of 4 chairs costs £96</strong>. A <strong>single chair costs £27</strong>. They need <strong>14 chairs</strong> in total.',
+        totalMarks: 4,
+        parts: [
+          {
+            id: 'Q3a',
+            label: 'a)',
+            prompt: 'What is the <strong>cheapest total cost</strong> for 14 chairs?',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 2,
+            accepted: ['342', '342.00', '342.0'],
+            displayAnswer: '£342',
+            tip: 'Check packs first: 3 packs of 4 = 12 chairs (£96 × 3 = £288). You still need 2 single chairs (£27 × 2 = £54). Total = £288 + £54 = £342.'
+          },
+          {
+            id: 'Q3b',
+            label: 'b)',
+            prompt: 'Their budget is <strong>£350</strong>. Do they have enough money?',
+            type: 'select',
+            options: ['Yes', 'No'],
+            marks: 1,
+            accepted: ['yes'],
+            displayAnswer: 'Yes',
+            tip: 'Compare your cheapest total (£342) against the £350 budget. Since £342 is less than £350, the answer is Yes.'
+          },
+          {
+            id: 'Q3c',
+            label: 'c)',
+            prompt: 'How much money is left over (or short)?',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['8', '8.00', '8.0'],
+            displayAnswer: '£8',
+            tip: 'Find the difference between the budget and the cost: £350 − £342 = £8 left over.'
+          }
+        ]
+      },
+      {
+        id: 'Q4',
+        number: 4,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Using Numbers & the Number System',
+        topic: 'Ratio & Proportion',
+        context: 'Concrete mix uses <strong>cement and sand in the ratio 1 : 3</strong>.',
+        totalMarks: 3,
+        parts: [
+          {
+            id: 'Q4a',
+            label: 'a)',
+            prompt: 'Amir needs <strong>20 kg</strong> of concrete mix in total. How many kg of <strong>cement</strong> does he need?',
+            type: 'number',
+            prefix: '',
+            suffix: 'kg',
+            marks: 1,
+            accepted: ['5', '5.0'],
+            displayAnswer: '5 kg',
+            tip: 'Add the ratio parts first: 1 + 3 = 4 parts. Divide the total by 4 (20 ÷ 4 = 5 kg per part). Cement is 1 part = 5 kg.'
+          },
+          {
+            id: 'Q4b',
+            label: 'b)',
+            prompt: 'How many kg of <strong>sand</strong> does he need?',
+            type: 'number',
+            prefix: '',
+            suffix: 'kg',
+            marks: 1,
+            accepted: ['15', '15.0'],
+            displayAnswer: '15 kg',
+            tip: 'Sand is 3 parts: 3 × 5 kg = 15 kg. Quick check: 5 kg + 15 kg = 20 kg total.'
+          },
+          {
+            id: 'Q4c',
+            label: 'c)',
+            prompt: 'Cement comes in <strong>2.5 kg bags</strong>. How many bags must Amir buy?',
+            type: 'number',
+            prefix: '',
+            suffix: 'bags',
+            marks: 1,
+            accepted: ['2', '2.0'],
+            displayAnswer: '2 bags',
+            tip: 'Divide the cement needed by the bag size: 5 ÷ 2.5 = 2 bags.'
+          }
+        ]
+      },
+      {
+        id: 'Q5',
+        number: 5,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Using Common Measures, Shape & Space',
+        topic: 'Area & Perimeter',
+        context: 'A rectangular garden patio is <strong>6 m long</strong> and <strong>4.5 m wide</strong>.',
+        totalMarks: 4,
+        parts: [
+          {
+            id: 'Q5a',
+            label: 'a)',
+            prompt: 'Calculate the <strong>area</strong> of the patio in m².',
+            type: 'number',
+            prefix: '',
+            suffix: 'm²',
+            marks: 2,
+            accepted: ['27', '27.0'],
+            displayAnswer: '27 m²',
+            tip: 'Area of a rectangle = length × width. 6 × 4.5 = 27 m². Avoid confusing area (multiplying) with perimeter (adding).'
+          },
+          {
+            id: 'Q5b',
+            label: 'b)',
+            prompt: 'Calculate the <strong>perimeter</strong> of the patio in m.',
+            type: 'number',
+            prefix: '',
+            suffix: 'm',
+            marks: 1,
+            accepted: ['21', '21.0'],
+            displayAnswer: '21 m',
+            tip: 'Perimeter is all four sides added together: 6 + 4.5 + 6 + 4.5 = 21 m. A common slip is only adding two sides (10.5 m).'
+          },
+          {
+            id: 'Q5c',
+            label: 'c)',
+            prompt: 'Edging strips cost <strong>£3.50 per metre</strong>. How much will the edging cost?',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['73.50', '73.5'],
+            displayAnswer: '£73.50 (accept 73.5)',
+            tip: 'Edging goes around the outside, so multiply the perimeter by £3.50: 21 × £3.50 = £73.50.'
+          }
+        ]
+      },
+      {
+        id: 'Q6',
+        number: 6,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Using Common Measures, Shape & Space',
+        topic: 'Time & Units',
+        context: '',
+        totalMarks: 3,
+        parts: [
+          {
+            id: 'Q6a',
+            label: 'a)',
+            prompt: 'Convert <strong>2.4 km</strong> into metres.',
+            type: 'number',
+            prefix: '',
+            suffix: 'm',
+            marks: 1,
+            accepted: ['2400'],
+            displayAnswer: '2400 m',
+            tip: 'There are 1000 metres in 1 kilometre, so multiply by 1000: 2.4 × 1000 = 2400 m.'
+          },
+          {
+            id: 'Q6b',
+            label: 'b)',
+            prompt: 'Convert <strong>3500 ml</strong> into litres.',
+            type: 'number',
+            prefix: '',
+            suffix: 'litres',
+            marks: 1,
+            accepted: ['3.5', '3.50'],
+            displayAnswer: '3.5 litres',
+            tip: 'There are 1000 ml in 1 litre, so divide by 1000: 3500 ÷ 1000 = 3.5 litres.'
+          },
+          {
+            id: 'Q6c',
+            label: 'c)',
+            prompt: 'A bus leaves at <strong>08:45</strong> and arrives at <strong>10:15</strong>. How many <strong>minutes</strong> is the journey?',
+            type: 'number',
+            prefix: '',
+            suffix: 'minutes',
+            marks: 1,
+            accepted: ['90'],
+            displayAnswer: '90 minutes',
+            tip: 'Count in stages: 08:45 to 09:00 is 15 mins, 09:00 to 10:00 is 60 mins, 10:00 to 10:15 is 15 mins. Total = 90 minutes. Remember time works in 60s, not 100s.'
+          }
+        ]
+      },
+      {
+        id: 'Q7',
+        number: 7,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Handling Information & Data',
+        topic: 'Mean & Range',
+        context: 'Daily temperatures (°C) over 5 days in Aylesbury:<br/><span class="inline-block mt-1.5 font-bold tracking-wide text-board-800 dark:text-blue-300 text-base">12, &nbsp;15, &nbsp;9, &nbsp;14, &nbsp;10</span>',
+        totalMarks: 4,
+        parts: [
+          {
+            id: 'Q7a',
+            label: 'a)',
+            prompt: 'Find the <strong>mean</strong> temperature in °C.',
+            type: 'number',
+            prefix: '',
+            suffix: '°C',
+            marks: 2,
+            accepted: ['12', '12.0'],
+            displayAnswer: '12 °C',
+            tip: 'Add all 5 values: 12 + 15 + 9 + 14 + 10 = 60. Then divide by 5 days: 60 ÷ 5 = 12 °C.'
+          },
+          {
+            id: 'Q7b',
+            label: 'b)',
+            prompt: 'Find the <strong>range</strong> of the temperatures in °C.',
+            type: 'number',
+            prefix: '',
+            suffix: '°C',
+            marks: 1,
+            accepted: ['6', '6.0'],
+            displayAnswer: '6 °C',
+            tip: 'Range = highest value − lowest value. Here: 15 − 9 = 6 °C.'
+          },
+          {
+            id: 'Q7c',
+            label: 'c)',
+            prompt: 'Was the temperature on <strong>day 2</strong> above the mean?',
+            type: 'select',
+            options: ['Yes', 'No'],
+            marks: 1,
+            accepted: ['yes'],
+            displayAnswer: 'Yes',
+            tip: 'Day 2 is 15 °C and the mean is 12 °C. Since 15 °C is higher than 12 °C, the answer is Yes.'
+          }
+        ]
+      },
+      {
+        id: 'Q8',
+        number: 8,
+        section: 'B',
+        calculatorAllowed: true,
+        strand: 'Using Numbers & the Number System',
+        topic: 'Percentage Discount & Decision',
+        context: 'A laptop normally costs <strong>£420</strong>. A shop offers a <strong>15% discount</strong>.',
+        totalMarks: 3,
+        parts: [
+          {
+            id: 'Q8a',
+            label: 'a)',
+            prompt: 'Work out the <strong>discount amount</strong> in £.',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['63', '63.00', '63.0'],
+            displayAnswer: '£63',
+            tip: 'Calculate 15% of £420: 420 × 0.15 = £63 (or 10% = £42, 5% = £21, total = £63).'
+          },
+          {
+            id: 'Q8b',
+            label: 'b)',
+            prompt: 'What is the <strong>sale price</strong> of the laptop in £?',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['357', '357.00', '357.0'],
+            displayAnswer: '£357',
+            tip: 'A discount means subtract: £420 − £63 = £357. A common slip is stopping after finding the £63 discount.'
+          },
+          {
+            id: 'Q8c',
+            label: 'c)',
+            prompt: 'Another shop sells the same laptop for <strong>£365</strong>. How much cheaper is the sale price?',
+            type: 'number',
+            prefix: '£',
+            suffix: '',
+            marks: 1,
+            accepted: ['8', '8.00', '8.0'],
+            displayAnswer: '£8',
+            tip: 'Compare the two final prices: £365 − £357 = £8 cheaper.'
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'fs_l1_edexcel_diag_v1';
+    const STANDARD_SECONDS = 20 * 60; // 20:00 demo default
+    const EXTRA_SECONDS = 5 * 60;     // +25% = +5:00
+
+    const TINT_MAP = {
+      none: 'transparent',
+      blue: 'rgba(186, 230, 253, 0.35)',
+      yellow: 'rgba(254, 240, 138, 0.35)',
+      green: 'rgba(187, 247, 208, 0.35)',
+      pink: 'rgba(251, 207, 232, 0.35)',
+      peach: 'rgba(254, 215, 170, 0.35)',
+      lilac: 'rgba(221, 214, 254, 0.35)'
+    };
+
+    /* =====================================================================
+       STATE
+       ===================================================================== */
+    let state = {
+      currentView: 'question', // 'question' | 'review' | 'report'
+      activeQuestionId: 'Q1',
+      activeQuestionIds: QUESTIONS.map(q => q.id), // Filtered in Retry Priority mode
+      retryMode: false,
+      answers: {},             // { Q1a: '-4', ... }
+      standardAnswers: {},     // Snapshot taken when entering extra time
+      editedInExtraTime: {},   // { Q1a: true, ... }
+      flags: {},               // { Q1: true, ... }
+      extraTimeEnabled: false,
+      inExtraTimePhase: false,
+      remainingSeconds: STANDARD_SECONDS,
+      elapsedStandardSeconds: 0,
+      finished: false,
+      display: {
+        tint: 'none',
+        fontScale: 1,
+        darkMode: false
+      }
+    };
+
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    /* =====================================================================
+       INITIALIZATION & PERSISTENCE
+       ===================================================================== */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          state = {
+            ...state,
+            ...saved,
+            display: { ...state.display, ...(saved.display || {}) }
+          };
+          // Safety: ensure activeQuestionIds contains valid IDs
+          if (!Array.isArray(state.activeQuestionIds) || state.activeQuestionIds.length === 0) {
+            state.activeQuestionIds = QUESTIONS.map(q => q.id);
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function applyDisplayPreferences() {
+      document.documentElement.style.setProperty('--tint-color', TINT_MAP[state.display.tint] || 'transparent');
+      document.documentElement.style.setProperty('--font-scale', state.display.fontScale);
+      document.getElementById('font-scale-label').textContent = Math.round(state.display.fontScale * 100) + '%';
+
+      if (state.display.darkMode) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('dark-mode-btn').textContent = 'Light mode';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('dark-mode-btn').textContent = 'Dark mode';
+      }
+
+      document.querySelectorAll('.tint-btn').forEach(btn => {
+        const isActive = btn.dataset.tint === state.display.tint;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-board-600', isActive);
+        btn.classList.toggle('ring-offset-1', isActive);
+      });
+    }
+
+    /* =====================================================================
+       TIMER & EXTRA TIME TRACKING
+       ===================================================================== */
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.finished) return;
+
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+
+          if (!state.inExtraTimePhase) {
+            state.elapsedStandardSeconds += 1;
+            // Detect transition into 25% extra time phase
+            if (state.extraTimeEnabled && state.remainingSeconds <= EXTRA_SECONDS) {
+              enterExtraTimePhase();
+            }
+          }
+
+          updateTimerUI();
+          saveState();
+        } else {
+          // Time up -> auto-finish
+          clearInterval(timerInterval);
+          showToast('Time is up! Generating your diagnostic report.');
+          finishTest();
+        }
+      }, 1000);
+    }
+
+    function enterExtraTimePhase() {
+      if (!state.inExtraTimePhase) {
+        state.inExtraTimePhase = true;
+        state.standardAnswers = { ...state.answers };
+        showToast('Standard time ended — you are now in 25% Extra Time.');
+      }
+    }
+
+    function toggleExtraTime() {
+      if (state.finished) return;
+      state.extraTimeEnabled = !state.extraTimeEnabled;
+
+      if (state.extraTimeEnabled) {
+        // Snapshot current answers if standard time already ran low
+        if (!state.inExtraTimePhase && state.remainingSeconds <= 0) {
+          state.standardAnswers = { ...state.answers };
+          state.inExtraTimePhase = true;
+        }
+        state.remainingSeconds += EXTRA_SECONDS;
+        showToast('25% Extra Time (+5:00) added.');
+      } else {
+        state.remainingSeconds = Math.max(0, state.remainingSeconds - EXTRA_SECONDS);
+        state.inExtraTimePhase = false;
+        showToast('25% Extra Time removed.');
+      }
+
+      updateTimerUI();
+      saveState();
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      const label = document.getElementById('timer-label');
+      const btn = document.getElementById('extra-time-btn');
+
+      display.textContent = formatMMSS(state.remainingSeconds);
+
+      if (state.inExtraTimePhase) {
+        label.textContent = '25% Extra Time';
+        label.className = 'text-[10px] font-bold uppercase tracking-wide text-purple-700 dark:text-purple-400';
+      } else if (state.remainingSeconds <= 120 && !state.finished) {
+        label.textContent = 'Time remaining';
+        label.className = 'text-[10px] font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400';
+      } else {
+        label.textContent = state.extraTimeEnabled ? 'Time (+25% inc.)' : 'Time remaining';
+        label.className = 'text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400';
+      }
+
+      if (state.extraTimeEnabled) {
+        btn.textContent = '25% Extra: ON';
+        btn.className = 'text-[11px] font-bold px-2.5 py-1.5 rounded-lg border transition-colors bg-purple-100 dark:bg-purple-900/50 border-purple-300 dark:border-purple-700 text-purple-900 dark:text-purple-200 whitespace-nowrap';
+      } else {
+        btn.textContent = '+25% Extra Time';
+        btn.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition-colors bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-600 whitespace-nowrap';
+      }
+    }
+
+    /* =====================================================================
+       ACCESSIBILITY CONTROLS
+       ===================================================================== */
+    function setTint(tint) {
+      state.display.tint = tint;
+      applyDisplayPreferences();
+      saveState();
+    }
+
+    function adjustFontSize(delta) {
+      const next = Math.min(1.4, Math.max(0.85, Math.round((state.display.fontScale + delta) * 100) / 100));
+      state.display.fontScale = next;
+      applyDisplayPreferences();
+      saveState();
+    }
+
+    function toggleDarkMode() {
+      state.display.darkMode = !state.display.darkMode;
+      applyDisplayPreferences();
+      saveState();
+    }
+
+    function resetDisplay() {
+      state.display = { tint: 'none', fontScale: 1, darkMode: false };
+      applyDisplayPreferences();
+      saveState();
+      showToast('Display settings reset to default.');
+    }
+
+    /* =====================================================================
+       NAVIGATION & HEADER UPDATES
+       ===================================================================== */
+    function getActiveQuestions() {
+      return QUESTIONS.filter(q => state.activeQuestionIds.includes(q.id));
+    }
+
+    function getCurrentQuestion() {
+      return QUESTIONS.find(q => q.id === state.activeQuestionId) || getActiveQuestions()[0];
+    }
+
+    function isQuestionAnswered(q) {
+      return q.parts.every(p => (state.answers[p.id] || '').trim() !== '');
+    }
+
+    function isQuestionPartial(q) {
+      const count = q.parts.filter(p => (state.answers[p.id] || '').trim() !== '').length;
+      return count > 0 && count < q.parts.length;
+    }
+
+    function updateHeaderAndCalcState() {
+      const sectionBadge = document.getElementById('section-badge');
+      const retryBadge = document.getElementById('retry-mode-badge');
+      const calcBtn = document.getElementById('calculator-btn');
+      const finishBtn = document.getElementById('finish-btn');
+
+      retryBadge.classList.toggle('hidden', !state.retryMode);
+      finishBtn.classList.toggle('hidden', state.currentView === 'report');
+
+      if (state.currentView === 'report') {
+        sectionBadge.textContent = 'Diagnostic Report';
+        sectionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
+        calcBtn.disabled = true;
+        calcBtn.textContent = 'Calculator';
+        calcBtn.className = 'px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed font-medium';
+        return;
+      }
+
+      if (state.currentView === 'review') {
+        sectionBadge.textContent = 'Review Answers';
+        sectionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 dark:bg-blue-900/50 dark:text-blue-200 border border-blue-200 dark:border-blue-800';
+        calcBtn.disabled = true;
+        calcBtn.textContent = 'Calculator (Open a Q3–Q8)';
+        calcBtn.className = 'px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed font-medium';
+        return;
+      }
+
+      const q = getCurrentQuestion();
+      if (q.calculatorAllowed) {
+        sectionBadge.textContent = 'Section B: Calculator Allowed';
+        sectionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800';
+        calcBtn.disabled = false;
+        calcBtn.textContent = 'Open calculator';
+        calcBtn.className = 'px-2.5 py-1 rounded-md border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-semibold transition-colors';
+      } else {
+        sectionBadge.textContent = 'Section A: Non-Calculator';
+        sectionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
+        calcBtn.disabled = true;
+        calcBtn.textContent = 'Locked — Non-Calculator Section A';
+        calcBtn.className = 'px-2.5 py-1 rounded-md border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800/80 dark:text-amber-300/70 cursor-not-allowed font-medium';
+        closeModal('calculator-modal');
+      }
+    }
+
+    function renderNavStrip() {
+      const container = document.getElementById('q-nav-container');
+      const activeList = getActiveQuestions();
+      const nonCalcQs = activeList.filter(q => !q.calculatorAllowed);
+      const calcQs = activeList.filter(q => q.calculatorAllowed);
+
+      let html = '';
+
+      if (nonCalcQs.length > 0) {
+        html += `<span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mr-1 whitespace-nowrap">Non-Calc</span>`;
+        nonCalcQs.forEach(q => { html += navPillHTML(q); });
+      }
+
+      if (nonCalcQs.length > 0 && calcQs.length > 0) {
+        html += `<span class="mx-1.5 h-5 w-px bg-slate-300 dark:bg-slate-700 shrink-0"></span>`;
+      }
+
+      if (calcQs.length > 0) {
+        html += `<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mr-1 whitespace-nowrap">Calc</span>`;
+        calcQs.forEach(q => { html += navPillHTML(q); });
+      }
+
+      html += `<span class="mx-1.5 h-5 w-px bg-slate-300 dark:bg-slate-700 shrink-0"></span>`;
+
+      const reviewActive = state.currentView === 'review';
+      html += `
+        <button type="button" onclick="goToReview()"
+          class="px-3 py-1 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
+            reviewActive
+              ? 'bg-board-600 text-white border-board-600 shadow-sm'
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }">
+          Review
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function navPillHTML(q) {
+      const isActive = state.currentView === 'question' && state.activeQuestionId === q.id;
+      const answered = isQuestionAnswered(q);
+      const partial = isQuestionPartial(q);
+      const flagged = !!state.flags[q.id];
+
+      let classes = 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700';
+      if (isActive) {
+        classes = 'bg-board-600 text-white border-board-600 shadow-sm';
+      } else if (answered) {
+        classes = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700';
+      } else if (partial) {
+        classes = 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700';
+      }
+
+      return `
+        <button type="button" onclick="goToQuestion('${q.id}')"
+          class="relative px-3 py-1 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${classes}">
+          ${q.id}
+          ${flagged ? '<span class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-rose-500 align-middle" title="Flagged for review"></span>' : ''}
+        </button>
+      `;
+    }
+
+    function goToQuestion(id) {
+      if (state.finished) return;
+      state.currentView = 'question';
+      state.activeQuestionId = id;
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToReview() {
+      if (state.finished) return;
+      state.currentView = 'review';
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       RENDER: QUESTION VIEW
+       ===================================================================== */
+    function renderQuestionView() {
+      const container = document.getElementById('question-view');
+      const activeList = getActiveQuestions();
+      const idx = activeList.findIndex(q => q.id === state.activeQuestionId);
+      const q = activeList[idx >= 0 ? idx : 0];
+      state.activeQuestionId = q.id;
+
+      const flagged = !!state.flags[q.id];
+      const prevQ = idx > 0 ? activeList[idx - 1] : null;
+      const nextQ = idx < activeList.length - 1 ? activeList[idx + 1] : null;
+
+      let partsHTML = q.parts.map(part => {
+        const val = state.answers[part.id] || '';
+        const editedExtra = !!state.editedInExtraTime[part.id];
+
+        let inputHTML = '';
+        if (part.type === 'select') {
+          inputHTML = `
+            <div class="flex items-center gap-2 mt-2">
+              ${part.options.map(opt => {
+                const selected = val.toLowerCase() === opt.toLowerCase();
+                return `
+                  <button type="button" onclick="handleAnswerChange('${part.id}', '${opt}')"
+                    class="px-5 py-2 rounded-xl text-sm font-semibold border transition-colors ${
+                      selected
+                        ? 'bg-board-600 text-white border-board-600 shadow-sm'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-blue-50 dark:hover:bg-slate-700'
+                    }">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          inputHTML = `
+            <div class="flex items-center gap-2 mt-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Answer</span>
+              ${part.prefix ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-300">${part.prefix}</span>` : ''}
+              <input
+                type="text"
+                inputmode="decimal"
+                value="${escapeHtml(val)}"
+                oninput="handleAnswerChange('${part.id}', this.value)"
+                placeholder="Enter answer"
+                aria-label="Answer for ${part.id}"
+                class="w-40 sm:w-48 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-board-600 focus:border-board-600 transition-shadow"
+              />
+              ${part.suffix ? `<span class="text-sm font-semibold text-slate-600 dark:text-slate-300">${part.suffix}</span>` : ''}
+              ${editedExtra ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200">Edited in Extra Time</span>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="py-4 border-t border-slate-100 dark:border-slate-800 first:border-t-0 first:pt-2">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-2.5 text-sm sm:text-base text-slate-800 dark:text-slate-100">
+                <span class="font-bold text-slate-900 dark:text-white shrink-0">${part.label}</span>
+                <div>
+                  <p>${part.prompt}</p>
+                  ${inputHTML}
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">[${part.marks}]</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Question Card Header -->
+          <div class="px-5 sm:px-7 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/40">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Question ${q.number}</h2>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                  q.calculatorAllowed
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
+                    : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
+                }">
+                  ${q.calculatorAllowed ? 'Calculator Allowed' : 'Non-Calculator'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${q.strand} · ${q.topic}</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleFlag('${q.id}')"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors ${
+                  flagged
+                    ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300'
+                    : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }">
+                <span>${flagged ? '⚑ Flagged' : '⚐ Flag for review'}</span>
+              </button>
+              <span class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 tabular-nums">
+                ${q.totalMarks} marks
+              </span>
+            </div>
+          </div>
+
+          <!-- Context Box (if present) -->
+          ${q.context ? `
+            <div class="mx-5 sm:mx-7 mt-5 p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+              ${q.context}
+            </div>
+          ` : ''}
+
+          <!-- Question Parts -->
+          <div class="px-5 sm:px-7 py-4">
+            ${partsHTML}
+          </div>
+
+          <!-- Footer Navigation -->
+          <div class="px-5 sm:px-7 py-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <button type="button" ${prevQ ? `onclick="goToQuestion('${prevQ.id}')"` : 'disabled'}
+              class="px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                prevQ
+                  ? 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  : 'bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 text-slate-400 cursor-not-allowed'
+              }">
+              ← Previous
+            </button>
+
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
+              Answers saved automatically in this browser
+            </span>
+
+            ${nextQ ? `
+              <button type="button" onclick="goToQuestion('${nextQ.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-board-600 hover:bg-board-700 text-white shadow-sm transition-colors">
+                Next →
+              </button>
+            ` : `
+              <button type="button" onclick="goToReview()"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                Review Answers →
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAnswerChange(partId, value) {
+      state.answers[partId] = value;
+
+      if (state.inExtraTimePhase) {
+        const original = (state.standardAnswers[partId] || '').trim();
+        if (value.trim() !== original) {
+          state.editedInExtraTime[partId] = true;
+        }
+      }
+
+      saveState();
+      renderNavStrip();
+
+      // Re-render only button states for Yes/No selections
+      const part = QUESTIONS.flatMap(q => q.parts).find(p => p.id === partId);
+      if (part && part.type === 'select') {
+        renderQuestionView();
+      }
+    }
+
+    function toggleFlag(qId) {
+      state.flags[qId] = !state.flags[qId];
+      saveState();
+      renderNavStrip();
+      renderQuestionView();
+    }
+
+    /* =====================================================================
+       RENDER: REVIEW VIEW
+       ===================================================================== */
+    function renderReviewView() {
+      const container = document.getElementById('review-view');
+      const activeList = getActiveQuestions();
+
+      const answeredCount = activeList.filter(isQuestionAnswered).length;
+      const flaggedCount = activeList.filter(q => state.flags[q.id]).length;
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/40">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Review Your Answers</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                ${answeredCount} of ${activeList.length} questions fully answered · ${flaggedCount} flagged for review
+              </p>
+            </div>
+            <button type="button" onclick="confirmFinishTest()"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-board-600 hover:bg-board-700 text-white shadow-sm">
+              Finish &amp; See Diagnostic Report
+            </button>
+          </div>
+
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${activeList.map(q => {
+              const answered = isQuestionAnswered(q);
+              const partial = isQuestionPartial(q);
+              const flagged = !!state.flags[q.id];
+
+              let statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Unanswered</span>`;
+              if (answered) {
+                statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">Answered</span>`;
+              } else if (partial) {
+                statusBadge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">Partly answered</span>`;
+              }
+
+              return `
+                <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-bold text-sm text-slate-900 dark:text-white">${q.id}</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400">Section ${q.section} (${q.calculatorAllowed ? 'Calc' : 'Non-Calc'})</span>
+                      ${statusBadge}
+                      ${flagged ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">⚑ Flagged</span>` : ''}
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${q.strand} · ${q.topic} (${q.totalMarks} marks)</p>
+                  </div>
+                  <button type="button" onclick="goToQuestion('${q.id}')"
+                    class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-board-700 dark:text-blue-400">
+                    Open ${q.id} →
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       MARKING ENGINE
+       ===================================================================== */
+    function normalizeAnswer(raw) {
+      if (raw === undefined || raw === null) return '';
+      return String(raw)
+        .trim()
+        .toLowerCase()
+        .replace(/£/g, '')
+        .replace(/,/g, '')
+        .replace(/\s+/g, '')
+        .replace(/−/g, '-'); // Replace unicode minus with standard hyphen
+    }
+
+    function isPartCorrect(part, rawAnswer) {
+      const cleaned = normalizeAnswer(rawAnswer);
+      if (!cleaned) return false;
+
+      if (part.type === 'select') {
+        return part.accepted.some(a => normalizeAnswer(a) === cleaned);
+      }
+
+      // Exact normalized match or numeric equality
+      for (const acc of part.accepted) {
+        const normAcc = normalizeAnswer(acc);
+        if (cleaned === normAcc) return true;
+        const numUser = parseFloat(cleaned);
+        const numAcc = parseFloat(normAcc);
+        if (!Number.isNaN(numUser) && !Number.isNaN(numAcc) && Math.abs(numUser - numAcc) < 1e-6) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function evaluateAssessment() {
+      const activeList = getActiveQuestions();
+      let totalMarks = 0;
+      let earnedFinal = 0;
+      let earnedStandard = 0;
+      let editedPartsCount = 0;
+
+      const questionResults = [];
+      const strandStats = {};
+      const missedFeedback = [];
+
+      activeList.forEach(q => {
+        totalMarks += q.totalMarks;
+        let qFinal = 0;
+        let qStd = 0;
+        let qEdits = 0;
+        const partResults = [];
+
+        q.parts.forEach(part => {
+          const finalAns = state.answers[part.id] || '';
+          const stdAns = state.inExtraTimePhase ? (state.standardAnswers[part.id] || '') : finalAns;
+          const correctFinal = isPartCorrect(part, finalAns);
+          const correctStd = isPartCorrect(part, stdAns);
+          const wasEditedExtra = !!state.editedInExtraTime[part.id];
+
+          const partFinalMark = correctFinal ? part.marks : 0;
+          const partStdMark = correctStd ? part.marks : 0;
+
+          qFinal += partFinalMark;
+          qStd += partStdMark;
+          if (wasEditedExtra) {
+            qEdits += 1;
+            editedPartsCount += 1;
+          }
+
+          partResults.push({
+            part,
+            finalAns,
+            correctFinal,
+            partFinalMark,
+            wasEditedExtra
+          });
+
+          if (!correctFinal) {
+            missedFeedback.push({
+              qId: q.id,
+              topic: q.topic,
+              strand: q.strand,
+              partLabel: part.label,
+              prompt: part.prompt,
+              userAnswer: finalAns.trim() || 'No answer given',
+              expectedAnswer: part.displayAnswer,
+              marks: part.marks,
+              tip: part.tip
+            });
+          }
+        });
+
+        earnedFinal += qFinal;
+        earnedStandard += qStd;
+
+        const pct = q.totalMarks > 0 ? (qFinal / q.totalMarks) : 0;
+        let status = 'Priority';
+        if (qFinal === q.totalMarks) status = 'Secure';
+        else if (pct >= 0.5) status = 'Developing';
+
+        if (!strandStats[q.strand]) {
+          strandStats[q.strand] = { strand: q.strand, earned: 0, total: 0 };
+        }
+        strandStats[q.strand].earned += qFinal;
+        strandStats[q.strand].total += q.totalMarks;
+
+        questionResults.push({
+          q,
+          qFinal,
+          qStd,
+          qEdits,
+          status,
+          partResults
+        });
+      });
+
+      const percentage = totalMarks > 0 ? Math.round((earnedFinal / totalMarks) * 100) : 0;
+
+      let readinessBand = { label: 'Priority Support Needed', color: 'rose' };
+      if (percentage >= 80) readinessBand = { label: 'Exam Ready (Secure)', color: 'emerald' };
+      else if (percentage >= 60) readinessBand = { label: 'Approaching Pass (Developing)', color: 'amber' };
+
+      const strands = Object.values(strandStats).map(s => ({
+        ...s,
+        pct: s.total > 0 ? Math.round((s.earned / s.total) * 100) : 0
+      })).sort((a, b) => a.pct - b.pct);
+
+      const priorityQuestionIds = questionResults
+        .filter(r => r.status !== 'Secure')
+        .map(r => r.q.id);
+
+      return {
+        totalMarks,
+        earnedFinal,
+        earnedStandard,
+        percentage,
+        editedPartsCount,
+        readinessBand,
+        questionResults,
+        strands,
+        missedFeedback,
+        priorityQuestionIds
+      };
+    }
+
+    /* =====================================================================
+       RENDER: DIAGNOSTIC REPORT
+       ===================================================================== */
+    function renderReportView() {
+      const container = document.getElementById('report-view');
+      const res = evaluateAssessment();
+
+      const bandClasses = {
+        emerald: 'bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200',
+        amber: 'bg-amber-50 border-amber-300 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200',
+        rose: 'bg-rose-50 border-rose-300 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'
+      }[res.readinessBand.color];
+
+      const stdUsedText = formatMMSS(state.elapsedStandardSeconds);
+
+      container.innerHTML = `
+        <!-- Report Banner & Actions -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-5 print-break-avoid">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-board-700 dark:text-blue-400">
+                Pearson Edexcel Level 1 · Diagnostic Feedback Report
+              </span>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+                ${state.retryMode ? 'Priority Topics Practice Complete' : 'Assessment Complete'}
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Generated on ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2">
+              ${res.priorityQuestionIds.length > 0 ? `
+                <button type="button" onclick="startRetryPriority()"
+                  class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors">
+                  Retry Priority Topics Only (${res.priorityQuestionIds.length} Qs)
+                </button>
+              ` : ''}
+              <button type="button" onclick="window.print()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+                Print / Save Report
+              </button>
+              <button type="button" onclick="resetTest(true)"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-board-600 hover:bg-board-700 text-white">
+                Start Full New Test
+              </button>
+            </div>
+          </div>
+
+          <!-- Top 4 Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+              <div class="text-xs font-semibold text-board-700 dark:text-blue-400">Final Marks</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${res.earnedFinal}/${res.totalMarks}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${res.percentage}% of available marks</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">Standard Time Used</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${stdUsedText}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Standard score: ${res.earnedStandard}/${res.totalMarks}</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">25% Extra Time</div>
+              <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">${state.extraTimeEnabled ? 'Enabled' : 'Not used'}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${res.editedPartsCount} part(s) edited in extra time</div>
+            </div>
+
+            <div class="p-4 rounded-xl border ${bandClasses}">
+              <div class="text-xs font-semibold opacity-80">Diagnostic Readiness</div>
+              <div class="text-base font-extrabold mt-1 leading-snug">${res.readinessBand.label}</div>
+              <div class="text-[11px] opacity-80 mt-1">Guide only — not an awarded result</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Overview Grid -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 print-break-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Question Overview</h3>
+            <div class="flex items-center gap-2 text-[11px] font-semibold">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">Secure: all marks</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">Developing: ≥ half</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">Priority: &lt; half</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${res.questionResults.map(r => {
+              const cardStyle =
+                r.status === 'Secure'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
+                  : r.status === 'Developing'
+                  ? 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200'
+                  : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200';
+              return `
+                <div class="p-3 rounded-xl border text-center ${cardStyle}">
+                  <div class="text-xs font-bold">${r.q.id} · Sec ${r.q.section}</div>
+                  <div class="text-lg font-extrabold tabular-nums mt-0.5">${r.qFinal}/${r.q.totalMarks}</div>
+                  <div class="text-[11px] font-semibold mt-0.5">${r.status}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Content Strand Breakdown -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 print-break-avoid">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Content Strand Breakdown</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sorted from lowest to highest so you can spot your top focus areas first.</p>
+          </div>
+          <div class="space-y-3">
+            ${res.strands.map((s, idx) => {
+              const barColor = s.pct >= 80 ? 'bg-emerald-500' : s.pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span class="font-bold text-slate-900 dark:text-white">
+                      ${s.strand}
+                      ${idx === 0 && s.pct < 80 ? '<span class="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">Top Priority</span>' : ''}
+                    </span>
+                    <span class="font-bold tabular-nums text-slate-700 dark:text-slate-200">${s.earned}/${s.total} (${s.pct}%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${s.pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Detailed Marks Table -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden print-break-avoid">
+          <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Detailed Marks by Question</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Question</th>
+                  <th class="px-4 py-3 font-bold">Section</th>
+                  <th class="px-4 py-3 font-bold">Topic &amp; Strand</th>
+                  <th class="px-4 py-3 font-bold text-center">Standard</th>
+                  <th class="px-4 py-3 font-bold text-center">Final</th>
+                  <th class="px-4 py-3 font-bold text-center">Extra-Time Edits</th>
+                  <th class="px-4 py-3 font-bold">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${res.questionResults.map(r => {
+                  const badge =
+                    r.status === 'Secure'
+                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
+                      : r.status === 'Developing'
+                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
+                      : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200';
+                  return `
+                    <tr>
+                      <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">${r.q.id}</td>
+                      <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${r.q.section} (${r.q.calculatorAllowed ? 'Calc' : 'Non-Calc'})</td>
+                      <td class="px-4 py-3">
+                        <div class="font-semibold text-slate-800 dark:text-slate-100">${r.q.topic}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">${r.q.strand}</div>
+                      </td>
+                      <td class="px-4 py-3 text-center tabular-nums text-slate-600 dark:text-slate-300">${r.qStd}/${r.q.totalMarks}</td>
+                      <td class="px-4 py-3 text-center tabular-nums font-bold text-slate-900 dark:text-white">${r.qFinal}/${r.q.totalMarks}</td>
+                      <td class="px-4 py-3 text-center text-slate-600 dark:text-slate-300">${r.qEdits > 0 ? `${r.qEdits} part(s)` : 'None'}</td>
+                      <td class="px-4 py-3"><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badge}">${r.status}</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Plain-English Examiner Feedback Panel -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Plain-English Examiner Feedback</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Targeted coaching tips for every question part you missed.</p>
+          </div>
+
+          ${res.missedFeedback.length === 0 ? `
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm text-emerald-900 dark:text-emerald-200 font-semibold">
+              Fantastic work! You earned every single available mark in this set.
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${res.missedFeedback.map(item => `
+                <div class="p-4 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 space-y-2 print-break-avoid">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-rose-800 dark:text-rose-300 uppercase tracking-wide">
+                      ${item.qId} ${item.partLabel} · ${item.topic}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${item.marks} mark(s)</span>
+                  </div>
+                  <p class="text-sm text-slate-800 dark:text-slate-200">${item.prompt}</p>
+                  <div class="flex flex-wrap gap-3 text-xs pt-1">
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                      <strong class="text-rose-700 dark:text-rose-400">Your answer:</strong> ${escapeHtml(item.userAnswer)}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800">
+                      <strong class="text-emerald-700 dark:text-emerald-400">Expected:</strong> ${escapeHtml(item.expectedAnswer)}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-700 dark:text-slate-300 bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2">
+                    <strong>Common FS Level 1 slip &amp; tip:</strong> ${item.tip}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       ACTIONS: FINISH, RETRY PRIORITY, NEW TEST
+       ===================================================================== */
+    function confirmFinishTest() {
+      const activeList = getActiveQuestions();
+      const unanswered = activeList.filter(q => !isQuestionAnswered(q)).length;
+      const msg = unanswered > 0
+        ? `You still have ${unanswered} question(s) not fully answered. Do you want to finish now and view your diagnostic report?`
+        : 'Ready to submit your assessment and view your diagnostic report?';
+      openConfirmModal('Finish Assessment', msg, finishTest);
+    }
+
+    function finishTest() {
+      state.finished = true;
+      state.currentView = 'report';
+      if (timerInterval) clearInterval(timerInterval);
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startRetryPriority() {
+      const res = evaluateAssessment();
+      if (res.priorityQuestionIds.length === 0) return;
+
+      const keepDisplay = { ...state.display };
+      state = {
+        currentView: 'question',
+        activeQuestionId: res.priorityQuestionIds[0],
+        activeQuestionIds: res.priorityQuestionIds,
+        retryMode: true,
+        answers: {},
+        standardAnswers: {},
+        editedInExtraTime: {},
+        flags: {},
+        extraTimeEnabled: false,
+        inExtraTimePhase: false,
+        remainingSeconds: STANDARD_SECONDS,
+        elapsedStandardSeconds: 0,
+        finished: false,
+        display: keepDisplay
+      };
+      renderAll();
+      startTimer();
+      saveState();
+      showToast(`Started Priority Topics retry (${res.priorityQuestionIds.length} questions).`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmNewTest() {
+      openConfirmModal(
+        'Start Full New Test',
+        'This will clear your current answers and reset the timer back to 20:00. Your display preferences will be kept.',
+        () => resetTest(true)
+      );
+    }
+
+    function resetTest(fullReset = true) {
+      const keepDisplay = { ...state.display };
+      state = {
+        currentView: 'question',
+        activeQuestionId: 'Q1',
+        activeQuestionIds: QUESTIONS.map(q => q.id),
+        retryMode: false,
+        answers: {},
+        standardAnswers: {},
+        editedInExtraTime: {},
+        flags: {},
+        extraTimeEnabled: false,
+        inExtraTimePhase: false,
+        remainingSeconds: STANDARD_SECONDS,
+        elapsedStandardSeconds: 0,
+        finished: false,
+        display: keepDisplay
+      };
+      renderAll();
+      startTimer();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       MODALS, CALCULATOR & UTILITIES
+       ===================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      okBtn.onclick = () => {
+        closeModal('confirm-modal');
+        if (typeof confirmCallback === 'function') confirmCallback();
+      };
+      openModal('confirm-modal');
+    }
+
+    function openCalculatorIfAllowed() {
+      const q = getCurrentQuestion();
+      if (state.currentView === 'question' && q.calculatorAllowed) {
+        openModal('calculator-modal');
+      } else {
+        showToast('Calculator is locked during Section A (Non-Calculator).');
+      }
+    }
+
+    // Safe calculator logic
+    let calcExpr = '';
+    function updateCalcDisplay(text) {
+      document.getElementById('calc-display').value = text || '0';
+    }
+    function calcInput(ch) {
+      calcExpr += ch;
+      updateCalcDisplay(calcExpr.replace(/\*/g, '×').replace(/\//g, '÷'));
+    }
+    function calcClear() {
+      calcExpr = '';
+      updateCalcDisplay('0');
+    }
+    function calcBackspace() {
+      calcExpr = calcExpr.slice(0, -1);
+      updateCalcDisplay(calcExpr.replace(/\*/g, '×').replace(/\//g, '÷'));
+    }
+    function calcEquals() {
+      if (!calcExpr) return;
+      try {
+        // Strict allow-list for safe arithmetic evaluation
+        if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) throw new Error('Invalid');
+        const result = Function('"use strict"; return (' + calcExpr + ')')();
+        if (Number.isFinite(result)) {
+          calcExpr = String(Math.round(result * 1000000) / 1000000);
+          updateCalcDisplay(calcExpr);
+        } else {
+          calcExpr = '';
+          updateCalcDisplay('Error');
+        }
+      } catch {
+        calcExpr = '';
+        updateCalcDisplay('Error');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       MAIN RENDER
+       ===================================================================== */
+    function renderAll() {
+      applyDisplayPreferences();
+      updateTimerUI();
+      updateHeaderAndCalcState();
+      renderNavStrip();
+
+      const qView = document.getElementById('question-view');
+      const rView = document.getElementById('review-view');
+      const repView = document.getElementById('report-view');
+
+      qView.classList.toggle('hidden', state.currentView !== 'question');
+      rView.classList.toggle('hidden', state.currentView !== 'review');
+      repView.classList.toggle('hidden', state.currentView !== 'report');
+
+      if (state.currentView === 'question') renderQuestionView();
+      else if (state.currentView === 'review') renderReviewView();
+      else if (state.currentView === 'report') renderReportView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      if (!state.finished) startTimer();
+    });
+  </script>
+</body>
+</html>
